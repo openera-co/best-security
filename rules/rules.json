@@ -1,0 +1,292 @@
+{
+ "rules": [
+  {
+   "id": "sqli-quote-bool",
+   "category": "sqli",
+   "pattern": "['\\\"`]\\s*\\)*\\s*(or|and|xor)\\b\\s*[\\w'\\\"(@!-]|['\\\"`]\\s*\\)*\\s*(\\|\\||&&)\\s*[\\w'\\\"(]",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-num-tautology",
+   "category": "sqli",
+   "pattern": "\\b(or|and|xor)\\s+\\(?\\s*\\d+\\s*(=|<>|!=|<|>|like|is)\\s*\\(?\\s*\\d+",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-str-tautology",
+   "category": "sqli",
+   "pattern": "\\b(or|and)\\s+'[^']*'\\s*(=|like|is)\\s*'",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-union",
+   "category": "sqli",
+   "pattern": "\\bunion\\b(\\s*(all|distinct))?\\s*\\(?\\s*(select|values)\\b",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-statement",
+   "category": "sqli",
+   "pattern": "\\b(select|insert|update|delete|drop|alter|create|truncate|exec|execute|declare)\\b.{0,60}\\b(from|into|table|database|set|where|values)\\b",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-stacked",
+   "category": "sqli",
+   "pattern": "(['\\)]\\s*)?;\\s*(drop|shutdown|exec|execute|declare|truncate)\\b|['\\)]\\s*;\\s*(delete|insert|update|alter|create|select)\\b",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-time",
+   "category": "sqli",
+   "pattern": "\\b(sleep|benchmark|pg_sleep|randomblob|dbms_pipe\\.receive_message)\\s*\\(|waitfor\\s+delay",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-quote-comment",
+   "category": "sqli",
+   "pattern": "['\\\"]\\s*\\)*\\s*(--|#|;|/\\*)",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-metadata",
+   "category": "sqli",
+   "pattern": "information_schema|sqlite_master|sqlite_schema|pg_catalog|pg_shadow|mysql\\.user|sys\\.objects|xp_cmdshell|load_file\\s*\\(|into\\s+(out|dump)file",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-function",
+   "category": "sqli",
+   "pattern": "\\b(char|chr|concat|concat_ws|ascii|substr|substring|hex|unhex|group_concat|extractvalue|updatexml|load_extension|sqlite_version|version)\\s*\\(",
+   "score": 2,
+   "source": "builtin"
+  },
+  {
+   "id": "sqli-quote-concat",
+   "category": "sqli",
+   "pattern": "'\\s*(\\|\\||\\+)\\s*'",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-script-tag",
+   "category": "xss",
+   "pattern": "<\\s*/?\\s*script\\b",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-event-handler",
+   "category": "xss",
+   "pattern": "<[a-z!][^>]*?[\\s/\\\"'`]on[a-z]{3,}\\s*=",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-attr-breakout",
+   "category": "xss",
+   "pattern": "[\\\"'`]\\s*[\\s/]*\\bon[a-z]{3,}\\s*=",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-js-uri",
+   "category": "xss",
+   "pattern": "(java|vb|live)script\\s*:|data\\s*:\\s*(text/html|image/svg|application/(x-)?javascript)",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-dangerous-tag",
+   "category": "xss",
+   "pattern": "<\\s*(iframe|frame|object|embed|svg|math|img|image|body|video|audio|source|base|link|meta|style|form|input|button|textarea|details|marquee|isindex|template|xmp|noscript|select|keygen|a)\\b",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-sink",
+   "category": "xss",
+   "pattern": "\\b(alert|prompt|confirm|eval|settimeout|setinterval|atob)\\s*[(`]|document\\s*\\.\\s*(cookie|domain|write|location)|window\\s*\\.\\s*(location|name)|\\.innerhtml|fromcharcode|srcdoc\\s*=",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "xss-css-expr",
+   "category": "xss",
+   "pattern": "expression\\s*\\(|-moz-binding|behavior\\s*:",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "lfi-dotdot",
+   "category": "traversal",
+   "pattern": "\\.\\.[/\\\\]|[/\\\\]\\.\\.(?:$|[/\\\\])",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "lfi-sensitive-file",
+   "category": "traversal",
+   "pattern": "/etc/(passwd|shadow|group|hosts|issue|crontab)|/proc/(self|\\d+)/|boot\\.ini|win\\.ini|system32|\\.ssh/|\\.aws/|\\.env\\b|web\\.config|\\.htaccess|/var/log/",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "lfi-wrapper",
+   "category": "traversal",
+   "pattern": "\\b(file|php|phar|zip|expect|glob|data|jar|netdoc)://",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "cmd-chain",
+   "category": "cmdi",
+   "pattern": "(;|\\||&|`|\\$\\()\\s*(\\{\\s*)?(/[\\w/]*/)?(cat|ls|id|whoami|uname|wget|curl|nc|ncat|netcat|bash|sh|zsh|dash|python\\d?|perl|ruby|php|ping|nslookup|rm|chmod|chown|echo|printf|powershell|cmd|tac|nl|od|xxd|base64|awk|sed|grep|touch|mkfifo|telnet|socat|busybox)\\b",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "cmd-ifs",
+   "category": "cmdi",
+   "pattern": "\\$\\{?ifs\\}?|\\$\\{[a-z_]+:\\d+:\\d+\\}",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "cmd-shell-path",
+   "category": "cmdi",
+   "pattern": "/bin/(ba|z|da|k|c|tc)?sh\\b|cmd(\\.exe)?\\s*/c\\b|powershell|\\bnc\\s+-[elv]",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "cmd-glob-path",
+   "category": "cmdi",
+   "pattern": "/[a-z?*]*[?*][a-z?*]*/[a-z?*]*[?*]",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "cmd-substitution",
+   "category": "cmdi",
+   "pattern": "\\$\\([^)]*\\)|`[^`]+`",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "cmd-brace-expansion",
+   "category": "cmdi",
+   "pattern": "\\{[a-z/]+,[^}]+\\}",
+   "score": 2,
+   "source": "builtin"
+  },
+  {
+   "id": "ssti-expression",
+   "category": "ssti",
+   "pattern": "\\{\\{.*\\}\\}|\\{%.*%\\}|<%.*%>|#\\{.*\\}|\\$\\{[^}]*\\}|\\[\\[.*\\]\\]",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "ssti-dunder",
+   "category": "ssti",
+   "pattern": "__(class|mro|subclasses|globals|builtins|import|init|base|bases|dict|getattribute)__",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "ssti-objects",
+   "category": "ssti",
+   "pattern": "\\{\\{[^}]*\\b(config|self|request|lipsum|cycler|joiner|namespace|url_for|get_flashed_messages|attr)\\b",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "log4j-lookup",
+   "category": "log4j",
+   "pattern": "\\$\\{\\s*(jndi|lower|upper|env|sys|java|main|bundle|ctx|date|k8s|docker|spring|base64|::-)",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "log4j-nested",
+   "category": "log4j",
+   "pattern": "\\$\\{[^}]*\\$\\{",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "log4j-jndi",
+   "category": "log4j",
+   "pattern": "jndi\\s*:\\s*(ldap|ldaps|rmi|dns|iiop|corba|nds|http)",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "ssrf-internal-host",
+   "category": "ssrf",
+   "pattern": "(https?|gopher|dict|ftp|ldap|tftp)://([^/@]*@)?(127\\.|0\\.0\\.0\\.0|0x[0-9a-f]|localhost|169\\.254\\.|\\[::|\\[0:|10\\.\\d|192\\.168\\.|172\\.(1[6-9]|2\\d|3[01])\\.|2130706433|metadata\\.google|0177\\.)",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "ssrf-scheme",
+   "category": "ssrf",
+   "pattern": "\\b(gopher|dict|ldap|tftp|jar|netdoc)://",
+   "score": 4,
+   "source": "builtin"
+  },
+  {
+   "id": "xxe-external-entity",
+   "category": "xxe",
+   "pattern": "<!\\s*(doctype|entity)[^>]*\\b(system|public)\\b",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "xxe-doctype",
+   "category": "xxe",
+   "pattern": "<!\\s*(doctype|entity)",
+   "score": 2,
+   "source": "builtin"
+  },
+  {
+   "id": "nosql-operator",
+   "category": "nosql",
+   "pattern": "\\[\\s*\\$(ne|eq|gt|gte|lt|lte|in|nin|regex|where|exists|or|and|not|nor|expr|elemmatch)\\s*\\]|[\\\"']\\$(ne|gt|gte|lt|lte|regex|where|in|nin|or|and|exists|expr)[\\\"']\\s*:",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "proto-pollution",
+   "category": "proto",
+   "pattern": "__proto__|constructor\\s*[\\[.]\\s*[\\\"']?prototype",
+   "score": 5,
+   "source": "builtin"
+  },
+  {
+   "id": "scanner-signature",
+   "category": "recon",
+   "pattern": "sqlmap|nikto|nmap scripting|acunetix|nessus|wpscan|dirbuster|gobuster|masscan|zgrab|nuclei",
+   "score": 3,
+   "source": "builtin"
+  },
+  {
+   "id": "learned-ssti-1796123293-0",
+   "category": "ssti",
+   "pattern": "\\{\\{.{0,40}?config.{0,40}?\\}\\}",
+   "score": 5,
+   "source": "learned",
+   "note": "derived from confirmed gap config-leak via query:tpl:plain; tokens=['{{', 'config', '}}']"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+/shield/target/
+/logs/
+/findings/
+/lab/secret.txt
+/lab/public/
+__pycache__/
+*.pyc
+/rules/*.tmp

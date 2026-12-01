@@ -1,0 +1,6 @@
+["q=blue hat", "q=t-shirts (size M)", "name=Ana O'Brien", "name=Jean-Luc",
+ "to=/account/settings", "search=shorts & shoes", "comment=2 < 3 and 5 > 1",
+ "tpl=Hello there", "host=example.com", "url=https://cdn.example.com/a.png",
+ "bio=I love C++ and Rust; they are great.", "path=/reports/2024/q3.pdf",
+ "message=Can you review PR #12 (the one about auth)?", "qty=3", "color=green",
+ "note=meeting at 3pm; bring laptop", "user=admin", "lang=en-US"]
