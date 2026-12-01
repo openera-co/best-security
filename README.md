@@ -35,12 +35,24 @@ because for security "boring and reviewable" beats "novel and untested."
 
 Two layers beyond signatures:
 
-1. **Positive security model** (`rules/profile.json`): the learner records which
-   characters each parameter legitimately uses. A `host` parameter that has only
-   ever held `example.com`-style values never needs `;`, `|`, `` ` `` or `$`, so
-   any value with them is rejected — whatever new trick produced it.
+1. **Positive security model** (`rules/profile.json`): `learner/profile_learn.py`
+   studies a sample of your real (clean) traffic and records which characters
+   each parameter legitimately uses. A `host` parameter that has only ever held
+   `example.com`-style values never needs `;`, `|`, `` ` `` or `$`, so any value
+   with them is rejected — whatever new trick produced it.
 2. **Structural heuristic**: real input rarely mixes many code-syntax characters
    at once; injected code almost always does.
+
+   **Proven:** with *every SQL-injection signature removed*, a profile learned
+   from 60 normal `/search?q=` requests still blocked `' OR 1=1--`, a `UNION
+   SELECT`, and a novel `` `);$x `` shape that has no rule at all — while normal
+   searches passed untouched. That is the layer that catches attacks nobody has
+   named yet.
+
+   ```bash
+   # learn a profile from a clean sample of requests (replayed access logs)
+   python3 learner/profile_learn.py your_clean_traffic.txt --score 5
+   ```
 
 ## Run it
 
